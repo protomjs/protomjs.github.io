@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8"/>
+		<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+		<title></title>
+		<style>
+			.p1{color: red}.p2{color: #000}.p3{color: #213fb5}.tt{color: aquamarine}ads{width: 100%;display:block}[v-cloak]{display: none}
+		</style>
+	</head>
+	<body >
+		<div>
+			<div id="app" v-cloak>
+				<ads></ads>
+				<div class="container" >
+				    <ul>
+				        <li v-for="user in list" v-if="ok">
+				            <strong class="dsd">{{ user }}</strong> 
+				        </li>
+				    </ul>
+				</div>
+				<div @scroll="huoqu()">
+					<div>
+						<ul>
+							<li v-for="dss in ds" style="ds" id="ds" class="os">
+								{{dss}}
+							</li>
+						</ul>
+					</div>
+					<div v-if="ok < 2" style="s1">ddd</div>
+					<div v-bind:class="style" v-if="ok === 1"  id="s2">{{st}}</div>
+					<div v-else-if="ok === 2">
+						<div v-if="ok == 1">dsdsdsdsdsds</div>
+					</div>
+					<div v-else-if="bsd == 'hello1'">ppppp</div>
+					<div v-else>zzzzz</div>
+					<div v-bind:class="style2 == 'tt' ? style2 : ''">{{dd}}</div>
+					<div>{{str}}</div>
+					<input  v-model="str" type=""  name="">
+					<div></div>
+					<div style="white-space: pre-wrap">{{number}}</div>
+					<textarea v-model="number" @change="p()" v-if="ok"  type=""  name=""></textarea>
+					<div v-bind:class="style">{{number2}}</div>
+					<input v-model="number2" type="" name="">
+					<button  @click="o(dd,3,st)"  type="submit">点击</button>
+					<div ref="ret" ></div>
+					<div ref="ccc4444c" v-show="ok" @dblclick="p()" class="dsddd">{{st}}</div>
+					<div ref="ddd6666d"></div>
+					<div v-html="html"></div>
+					<div v-html="html2"></div>
+					<div @mouseover="p()">{{new Date()}}</div>
+	  				<div v-text="style2"></div>
+	 				<div>{{obj}}</div>
+					<button @right="huoqu()">右键点击</button>
+				</div>
+				<ul v-for="lis in lists">
+					<li v-for="l in lis">{{l}}</li>
+				</ul>
+				<div v-protos="bsd"></div>
+				<div v-on:auxclick="dsh()">dj</div>
+				<div v-on:auxclick="dshs()">djj</div>
+				<button @click="home()">首页</button>
+				<button @click="about()">关于</button>
+				<button @click="user()">用户详情</button>
+				<button click="login()">登录</button>
+				<!-- 容器 -->
+				<div id="router-view"></div>
+			</div>
+		</div>
+		<script type="module">
+			import { Proto,__,ref,Router,query,pro } from "./proto.min.js";
+			import { html } from "./html.js"; // 引入组件模板
+			// 配置路由
+			const Home = '<div>Home</div>';
+			const About = '<div>About</div>';
+			const UserDetail = '<div>UserDetail</div>';
+			const Login = '<div class="max-w-md mx-auto mt-10">Login</div>';
+			const routes = [
+				{ path: '/', component: Home, meta: { title: '首页' } },
+				{ path: '/about', component: About, meta: { title: '关于' } },
+				{ path: '/user', component: UserDetail, meta: { title: '用户' } },
+				{ path: '/login', component: Login, meta: { title: '登录'} } 
+			];
+			// 启动路由
+			Router(routes)
+			// 自定义标签
+			Proto.directive('protos',function( el, binding ){
+				el.style.color="red";
+				el.style.backgroundColor='aliceblue';
+				el.innerHTML=binding.value
+			})
+			var out=new Proto({
+				components:{
+					ads:html
+				},
+				el:"#app",
+				data() {
+					return {
+						lists:[
+							[123,456],
+							[908,245]
+						],
+						number:123,
+						number2:123,
+						list:[
+							"dsds",
+							"dsds2"
+						],
+						ds:[
+							"hello",
+							"world"
+						],
+						title:'proto.js',
+						style:"p1",
+						dd:1,
+						str:'',
+						st:20,
+						ok:1,
+						html:'<div class="ops">haha</div>',
+						html2:'<div>bbbb</div>',
+						style2:"tt",
+						br:"",
+						sum:0,
+						bsd:'hello',
+						check:'10',
+						selected:'',
+					}
+				},
+				created(id,name){
+					document.title=__.title
+					// URL参数获取
+					console.log( id, name )
+				},
+				mounted(){
+				},
+				onLoad(){
+					// HTTP 请求
+					pro.request({
+						url: 'http://ip-api.com/json/113.77.128.183',
+						header: {
+							'Content-Type': 'application/x-www-form-urlencoded'
+						},
+						method: 'GET',
+						data: { ids: "dsd3111232" },
+						success: (res) => {
+							console.log(res.data)
+						},fail: (err) => {
+							console.error(err.errMsg)
+						}
+					})
+					alert('Hello ProtoJS : )');
+					__.s();
+				},
+				computed:{
+					obj(){
+						return __["bsd"].split('').reverse().join('')
+					}
+				},
+				methods:{
+					home(){
+						window.location.href="#/"
+						console.log(query(window.location.href))
+					},
+					about(){
+						window.location.href="#/about"
+						console.log(query(window.location.href))
+					},
+					user(){
+						window.location.href="#/user?id=12&ip=dsd"
+						console.log(query(window.location.href))
+					},
+					login(){
+						window.location.href="#/login"
+						console.log(query(window.location.href))
+					},
+					s(){
+						__.number=__.sum;
+						__.style=`p${__.sum}`;
+						__.dd=__.sum
+						if(__.sum==3){
+							__.sum=0;
+						}
+						__.sum++;
+						setTimeout( __.s ,3000);
+					},
+					o(a,b,c){
+						console.log(a+b+c)
+					},
+					p(){
+						console.log("hello")
+					},
+					huoqu(){
+						console.log('hello world')
+					},
+					d(){
+						__.br=__.number
+					},
+					dsh(){
+						console.log('diy1');
+					},
+					dshs(){
+						console.log('diy2')
+					}
+				}
+			})
+			// 第(1)次改变属性
+			setTimeout(function(){
+				__.title = "protojs";　
+			},5000)
+			// 第(2)次改变属性
+			setTimeout(function(){
+				__.title = "proto..js";　
+			},5000)
+			// 属性监听
+			out.$watch("title",function(newVal,oldVal){
+				console.log(newVal,oldVal); 
+			}); 
+		</script>
+	</body>
+</html>
