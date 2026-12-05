@@ -103,8 +103,6 @@
 
 #### ProtoJS 使用说明
 
-[演示地址](https://protomjs.github.io)
-
 1) 下载proto.js文件
 
 ```bash
@@ -116,6 +114,8 @@ git clone https:\/\/gitee.com/chuan_fu/protojs.git
 ```javascript
 import { Proto,__,ref,Router,query,pro } from "./proto.min.js"
 ```
+
+[H5演示地址](https://protomjs.github.io)
 
 ###### \_\_取代this，在methods的函数中调用全局属性，都需要使用\_\_而不是this
 
