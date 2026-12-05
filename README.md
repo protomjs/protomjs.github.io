@@ -120,7 +120,8 @@ git clone https:\/\/github.com/protomjs/protomjs.github.io.git
 import { Proto,__,ref,Router,query,pro } from "./proto.min.js"
 ```
 
-[H5演示地址](https://protomjs.github.io)
+| [H5演示地址](https://protomjs.github.io) |
+|-----|
 
 ###### \_\_取代this，在methods的函数中调用全局属性，都需要使用\_\_而不是this
 
