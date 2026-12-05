@@ -108,6 +108,11 @@
 ```bash
 git clone https:\/\/gitee.com/chuan_fu/protojs.git
 ```
+或者：
+
+```bash
+git clone https:\/\/github.com/protomjs/protomjs.github.io.git
+```
 
 2) 引入proto.js
 
