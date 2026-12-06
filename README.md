@@ -1,11 +1,24 @@
-# ProtoJS
+<br>
+<br>
+<h1 align="center">ProtoJS</h1>
 
-#### 类似VueJS的protojs。
-##### Proto【 原型链 】。顾名思义：HTML的起点，也是HTML的终点。HTML最终生成的DOM本质上就是一个巨大的JS链式对象。编译器。根据DOM从上自下逐个渲染解释。所以【 原型链 】就是一个巨大的关系型映射表。原型链最终跑在浏览器。由浏览器引擎解释执行。
+<h4 align="center">类似VueJS的ProtoJS</h4>
 
-##### ProtoJS　采用MVVM，虚拟dom，局部刷新技术，响应式设计。　
+<br>
+<br>
 
-#### 功能详情介绍
+<h5 align="center">Proto【 原型链 】。顾名思义：HTML的起点，也是HTML的终点。HTML最终生成的DOM本质上就是一个巨大的JS链式对象、编译器。</h5>
+
+<h5 align="center">根据DOM从上自下逐个渲染解释。所以【 原型链 】就是一个巨大的关系型映射表。原型链最终跑在浏览器。由浏览器引擎解释执行。</h5>
+
+<h5 align="center">ProtoJS　采用MVVM，虚拟dom，局部刷新技术，响应式设计。</h5>　
+
+<br>
+<br>
+
+<h3 align="center">功能详情介绍</h3>
+
+<br>
 
 - 声明式渲染：通过模板中的指令控制 DOM。
 - 响应式系统：通过代理属性来实现数据驱动的视图更新。
@@ -99,9 +112,13 @@
     正则/标识符处理：大量的 Unicode 查找表和处理函数用于正确识别 JS 标识符（如 \_ 开头，Unicode 字符等）。_
 
 
+<br>
 
+<br>
 
-#### ProtoJS 使用说明
+<h3 align="center">ProtoJS 使用说明</h3>
+
+<br>
 
 1) 下载proto.js文件
 
@@ -120,8 +137,12 @@ git clone https:\/\/github.com/protomjs/protomjs.github.io.git
 import { Proto,__,ref,Router,query,pro } from "./proto.min.js"
 ```
 
+<br>
+
 | [H5演示地址](https://protomjs.github.io) |
 |-----|
+
+<br>
 
 ###### \_\_取代this，在methods的函数中调用全局属性，都需要使用\_\_而不是this
 
@@ -560,8 +581,11 @@ pro.request({
 
 </script>
 ```
+<br>
 
-#### 修复的问题
+<h3 align="center">修复的问题</h3>
+
+<br>
 
 ```
 v1.0.6.dev+
