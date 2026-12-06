@@ -238,10 +238,15 @@ out.$watch("title",function(newVal,oldVal){ // 属性名称，function( 新值, 
 - mouseover
 - 插值指令{{}}
 
-###### v-for同级标签不能使用v-if，而是直接使用if ->已修复
+###### v-for同级标签，可以使用v-if，但在使用v-if需要注意，v-for内层的v-if跟外层的普通v-if指令处理方式是不一样的，内层v-if实际上是一种类似的虚拟出来的另一种if语句。所以在使用内层v-if时，双引号中不能有空格v-if="key==0"。而外层v-if必须有空格v-if="ok == 1"
 
 ```html
-<li v-for="user in list" if="ok">
+<ul>
+	<li v-for="user in list" v-if="key==0"></li>
+</ul>
+<ul>
+	<li v-for="user in list" v-if="user!=''"></li>
+</ul>
 ```
 
 ###### v-for指令包含一个隐含key，也就是说可以使用插值指令{{key?"y":"n"}}或表达式来使用他们。
@@ -607,4 +612,5 @@ v1.1.0.dev+
 [ok] 5. 修复onLoad钩子弹窗时渲染停止[严重]，排查后得知，是一个异步回调的问题。钩子跟渲染器不能同步执行。需要错开还不能多线程执行。
 [ok] 6. 修复 XSS 漏洞，防止注入风险，已修复。
 [ok] 7. 修复 directive 自定义指令内存泄漏问题。
+[ok] 8. 修复 v-for 同级标签中的v-if指令跟内层 v-if指令 的缺陷。
 ```
